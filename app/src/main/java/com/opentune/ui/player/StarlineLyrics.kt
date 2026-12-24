@@ -171,8 +171,9 @@ internal fun ConstellationLyrics(
             val x = at.x.coerceIn(half, (size.width - half).coerceAtLeast(half))
             drawn += at to words[i].startMs
             star(at, (4 + (if (big) 9 else 5) * held).dp.toPx(), 0.55f + 0.45f * held)
+            val textTop = at.y + 10.dp.toPx()
             withTransform({
-                translate(x - half, at.y + 10.dp.toPx())
+                translate(x - half, textTop)
                 scale(scale, scale, Offset.Zero)
             }) {
                 drawText(
