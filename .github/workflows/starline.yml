@@ -1,0 +1,40 @@
+name: Starline APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [starline]
+permissions:
+  contents: read
+jobs:
+  tdlib:
+    uses: ./.github/workflows/tdlib.yml
+  apk:
+    needs: tdlib
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: tdlib-android
+          path: third_party/tdlib/out
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools platforms;android-37.0 build-tools;36.0.0 ndk;27.2.12479018 cmake;3.22.1
+      - uses: gradle/actions/setup-gradle@v4
+      # Kept between runs so a new build installs over the last one.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: starline-debug-keystore
+      - name: Install alongside the official app
+        run: sed -i 's/applicationId = "com.opentune"$/applicationId = "com.opentune.starline"/' app/build.gradle.kts
+      - run: ./gradlew --no-daemon -Dorg.gradle.jvmargs="-Xmx6g -Dfile.encoding=UTF-8" :app:assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opentune-starline
+          path: app/build/outputs/apk/release/*.apk

@@ -2617,6 +2617,11 @@ fun PlayerLayout(
                         }
                     }
                 }
+
+                // The revolving light round the screen while the lyrics are in view.
+                if (state.ui.lyricsEdgeLight && lyricsInView && !docked) {
+                    EdgeLight(state.isPlaying, !state.ui.reduceAnimation, Modifier.matchParentSize())
+                }
             }
 
             if (videoFull != null && videoPage != null) {

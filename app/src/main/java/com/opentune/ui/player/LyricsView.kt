@@ -150,6 +150,12 @@ fun LyricsView(
     // The song and its lines as they were when sharing began, so a song
     // change while the sheet is open can't mix one song's words with another's.
     var sharing by remember { mutableStateOf<Pair<com.opentune.data.model.Song, List<String>>?>(null) }
+    // The animations that replace the list of lines; off when motion is reduced.
+    val lyricsUi = AppSettings.ui.collectAsState().value
+    val starline = lyricsUi.lyricsAnimation.takeIf {
+        (it == LyricsAnimation.CONSTELLATION || it == LyricsAnimation.MESSAGES) &&
+            !lyricsUi.reduceAnimation && android.animation.ValueAnimator.areAnimatorsEnabled()
+    }
     var shareStartAt by remember { mutableStateOf(-1) }
     // Synced lines picked for a lyric card, by index; picking starts with a
     // long press on a line (or the share button) and ends with Cancel or Share.
@@ -177,7 +183,16 @@ fun LyricsView(
             }
             is LyricsState.Found -> when (val lyrics = state.lyrics) {
                 is Lyrics.Synced ->
-                    if (synced) SyncedLyrics(
+                    if (synced && starline != null) {
+                        val clock = rememberLyricsClock(position, playing, seeks, trackKey = lyrics.lines)
+                        if (reach != null) DisposableEffect(reach) {
+                            reach.swipeDownIsPlayers = { true }
+                            reach.atTop = { true }
+                            onDispose { reach.reset() }
+                        }
+                        if (starline == LyricsAnimation.CONSTELLATION) ConstellationLyrics(lyrics.lines, clock, onSeek, Modifier.fillMaxSize())
+                        else MessageLyrics(lyrics.lines, clock, onSeek, Modifier.fillMaxSize())
+                    } else if (synced) SyncedLyrics(
                         lyrics.lines, position, onSeek, blur, lyrics.source, onSyncLine, playing, seeks,
                         selection = selection.takeIf { shareSong != null },
                         onShareSelection = shareSong?.let { song ->
@@ -227,7 +242,7 @@ fun LyricsView(
                         LyricActionButton(ImageVector.vectorResource(AppIcons.FormatQuote), "Share lyrics") {
                             haptics.tick()
                             val now = position()
-                            if (found is Lyrics.Synced && synced) {
+                            if (found is Lyrics.Synced && synced && starline == null) {
                                 // Start picking on the page itself, from the line being sung.
                                 selection.clear()
                                 selection.add(found.lines.indexOfLast { it.startMs <= now }.coerceAtLeast(0))
@@ -967,6 +982,8 @@ private fun motionOf(animation: LyricsAnimation) = when (animation) {
     // without scaling the current line past its box, which chopped long lines.
     LyricsAnimation.ZOOM -> LineMotion(1f, 0.84f, 1.9f, glow = false, inactiveAlpha = 0.6f)
     LyricsAnimation.MINIMAL -> LineMotion(1f, 1f, 0f, glow = false, inactiveAlpha = 0.6f)
+    // These two draw the lyrics their own way (StarlineLyrics.kt); these values are never drawn.
+    LyricsAnimation.CONSTELLATION, LyricsAnimation.MESSAGES -> LineMotion(1f, 1f, 0f, glow = false, inactiveAlpha = 0.6f)
 }
 
 @Composable

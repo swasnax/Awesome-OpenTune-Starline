@@ -1947,6 +1947,9 @@ private fun settingsSections(
                         enabled = ui.syncedLyrics && !karaoke,
                         disabledReason = if (!ui.syncedLyrics) "Only with Synced lyrics on" else "The Karaoke animation always glows")
                 },
+                Entry("Light round the screen", "lyrics edge glow border ambient starline") {
+                    ToggleRow("Light round the screen", ui.lyricsEdgeLight, { v -> AppSettings.updateUi { it.copy(lyricsEdgeLight = v) } }, summary = "A light that circles the edges while lyrics are showing", icon = ImageVector.vectorResource(AppIcons.Flare))
+                },
                 Entry("Keep the screen on for lyrics", "keep screen awake on wake lock sleep dim lyrics") {
                     ToggleRow("Keep the screen on for lyrics", ui.keepScreenOnLyrics, { v -> AppSettings.updateUi { it.copy(keepScreenOnLyrics = v) } }, summary = "Keeps the screen awake while lyrics are showing", icon = ImageVector.vectorResource(AppIcons.LightMode))
                 },

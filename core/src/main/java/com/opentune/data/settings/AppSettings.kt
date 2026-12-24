@@ -805,6 +805,7 @@ data class InterfaceSettings(
     val lyricsAlign: LyricsAlign = LyricsAlign.LEFT,
     /** A soft glow around the line being sung, whatever the lyrics animation. */
     val lyricsGlow: Boolean = false,
+    val lyricsEdgeLight: Boolean = true,
     /**
      * While lyrics are on screen and a song plays, the screen stays on instead of dimming and
      * locking. On by default; saved under a new name so it comes on once for everyone, as the
@@ -1113,6 +1114,8 @@ enum class LyricsAnimation(val label: String, val summary: String) {
     KARAOKE("Karaoke", "Words fill with a glow; lines stay still"),
     ZOOM("Focus zoom", "A big current line, the rest blurred away"),
     MINIMAL("Minimal", "Only the colour changes"),
+    CONSTELLATION("Constellation", "Words jump from star to star"),
+    MESSAGES("Messages", "Chat bubbles that turn into a map card"),
 }
 
 /** Where lyrics can come from. */
