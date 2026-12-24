@@ -26,7 +26,3 @@ No ads. No account. No subscription.
 | Platform | Download |
 |---|---|
 | **Android** | [Download v1.2](https://github.com/swasnax/Awesome-OpenTune-Starline/releases/tag/v1.2) |
-
-## Contributors
-
-- [Parolin_duh](https://github.com/Parolin_duh)
