@@ -805,7 +805,7 @@ data class InterfaceSettings(
     val lyricsAlign: LyricsAlign = LyricsAlign.LEFT,
     /** A soft glow around the line being sung, whatever the lyrics animation. */
     val lyricsGlow: Boolean = false,
-    val lyricsEdgeLight: Boolean = true,
+    val lyricsEdgeLight: Boolean = false,
     /**
      * While lyrics are on screen and a song plays, the screen stays on instead of dimming and
      * locking. On by default; saved under a new name so it comes on once for everyone, as the

@@ -2681,6 +2681,27 @@ fun PlayerLayout(
                             ImageVector.vectorResource(AppIcons.Chat),
                             "Comments"
                         ) { close(); showComments = true }
+                        // One button for the Starline lyrics and their light: off, Constellation, Messages, off.
+                        val starline = state.ui.lyricsAnimation
+                        MenuRow(
+                            ImageVector.vectorResource(AppIcons.Flare),
+                            when (starline) {
+                                com.opentune.data.settings.LyricsAnimation.CONSTELLATION -> "Switch to Messages lyrics"
+                                com.opentune.data.settings.LyricsAnimation.MESSAGES -> "Turn off Starline lyrics"
+                                else -> "Turn on Starline lyrics"
+                            }
+                        ) {
+                            close()
+                            val next = when (starline) {
+                                com.opentune.data.settings.LyricsAnimation.CONSTELLATION -> com.opentune.data.settings.LyricsAnimation.MESSAGES
+                                com.opentune.data.settings.LyricsAnimation.MESSAGES -> com.opentune.data.settings.LyricsAnimation.FLUID
+                                else -> com.opentune.data.settings.LyricsAnimation.CONSTELLATION
+                            }
+                            val on = next != com.opentune.data.settings.LyricsAnimation.FLUID
+                            AppSettings.updateUi { it.copy(lyricsAnimation = next, lyricsEdgeLight = on) }
+                            // Straight to the lyrics, to see it.
+                            if (on) paneName = Pane.LYRICS.name
+                        }
                     },
                     tools = { close ->
                         // Genre, release, the song's story and where else it is: About song, over the song sheet.
