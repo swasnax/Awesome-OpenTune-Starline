@@ -30,5 +30,5 @@ No ads. No account. No subscription.
 ## Contributor
 
 <p align="center">
-  <a href="https://github.com/Parolin_duh"><strong><big>PAROLIN_DUH</big></strong></a>
+  <a href="https://github.com/Parolin_duh"><strong><big>Parolin_duh 🥰✌🏻🥀</big></strong></a>
 </p>
