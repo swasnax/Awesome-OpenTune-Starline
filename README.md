@@ -1,3 +1,25 @@
+**⚠️ THIS REPOSITORY IS THE MOBILE VERSION ONLY. It is intended for mobile devices; desktop and web versions are not part of this project.**
+
+# Awesome OpenTune Starline
+
+Unfortunately, this project began as a fork of [OpenTune](https://github.com/justshivv/Opentune). Rather than presenting it as an entirely original project, this repository keeps the upstream foundation credited while building a distinct mobile-focused experience on top of it.
+
+## What makes Starline different?
+
+Starline aims to take the familiar music-player experience further with additional community and discovery features:
+
+- **Viral-style lyrics experience** — a more expressive, share-worthy lyrics experience. **Lyrics features are mobile-only** and are not intended for desktop or web builds.
+- **Star Connect** — the Starline connection feature.
+- **Messages** — an in-app messaging experience that complements Star Connect.
+
+This is the mobile-focused edition of the project. Feature availability may vary by build as development continues.
+
+## Screenshots & video
+
+Screenshots and a demo video will be added here once the Starline media assets are provided.
+
+---
+
 <p align="center">
   <img src="docs/banner.webp" alt="NepTune" width="100%">
 </p>
